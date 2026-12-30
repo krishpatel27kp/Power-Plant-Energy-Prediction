@@ -4,7 +4,7 @@ This project uses an Artificial Neural Network (ANN) to predict the net hourly e
 
 ## Overview
 
-The model is trained on the file [powerplant_data.csv](powerplant_data.csv) and uses features such as:
+The notebook reads `powerplant_data.csv` (not included in this repository) and uses features such as:
 
 - Temperature (AT)
 - Vacuum (V)
@@ -18,7 +18,7 @@ The target variable is:
 ## Project Files
 
 - [PowerPlant_Energy_predictor.ipynb](PowerPlant_Energy_predictor.ipynb) — main notebook for data loading, preprocessing, model training, evaluation, and visualization.
-- [best_ANN_model.pt](best_ANN_model.pt) — saved weights of the best-performing model.
+- `best_ANN_model.pt` — checkpoint written during training; not included in the repository.
 
 ## Requirements
 
@@ -30,12 +30,12 @@ pip install pandas numpy scikit-learn torch matplotlib
 
 ## Workflow
 
-1. Load the dataset from [powerplant_data.csv](powerplant_data.csv).
+1. Load the supplied dataset from `powerplant_data.csv`.
 2. Split the data into training and testing sets.
 3. Standardize the input features.
 4. Build and train an ANN regression model using PyTorch.
 5. Evaluate the model using loss metrics and R-squared score.
-6. Save the best model weights to [best_ANN_model.pt](best_ANN_model.pt).
+6. Save model weights to `best_ANN_model.pt` when validation loss improves.
 
 ## Model Architecture
 
@@ -58,3 +58,14 @@ Open [PowerPlant_Energy_predictor.ipynb](PowerPlant_Energy_predictor.ipynb) in J
 ## License
 
 This project is for educational and learning purposes.
+
+
+## Evaluation (saved notebook output)
+
+The committed notebook reports these results from one run using an 80/20 split (`random_state=40`):
+
+Training MSE: 19.8810; testing MSE: 19.6270; R-squared on the testing split: 0.9309.
+
+These are saved outputs, not a fresh run. The notebook also uses the test split for validation and checkpoint selection during training, so these figures are not an independent test estimate.
+
+`powerplant_data.csv` and `best_ANN_model.pt` are not included in this repository. The notebook reads the CSV and writes a checkpoint during training; supply the dataset before running it.
